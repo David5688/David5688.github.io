@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>張又文｜軟體工程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow reading column, left-aligned; sections separated by space and a small mono label, no cards except the featured project. */
+:root {
+  --ink: #16191f;
+  --ink-soft: #4a5160;
+  --ink-faint: #7a8191;
+  --paper: #ffffff;
+  --paper-alt: #f5f7fa;
+  --line: #e3e7ee;
+  --accent: #2c4fd6;
+  --accent-soft: #e9eefc;
+
+  --f-display: "IBM Plex Sans", "Noto Sans TC", "PingFang TC", "Heiti TC", system-ui, sans-serif;
+  --f-body: "Noto Sans TC", "PingFang TC", "Heiti TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --s-xs: .8125rem;
+  --s-sm: .9375rem;
+  --s-md: 1.0625rem;
+  --s-lg: 1.375rem;
+  --s-xl: clamp(2rem, 5vw, 2.875rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ink: #e8ebf1;
+    --ink-soft: #b0b7c5;
+    --ink-faint: #858d9d;
+    --paper: #12151b;
+    --paper-alt: #1a1e26;
+    --line: #2a303b;
+    --accent: #8aa2ff;
+    --accent-soft: #1f2843;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e8ebf1;
+  --ink-soft: #b0b7c5;
+  --ink-faint: #858d9d;
+  --paper: #12151b;
+  --paper-alt: #1a1e26;
+  --line: #2a303b;
+  --accent: #8aa2ff;
+  --accent-soft: #1f2843;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: var(--s-md);
+  line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.wrap { max-width: 46rem; margin: 0 auto; }
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* nav */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .75rem; flex-wrap: wrap; }
+.nav .mark { font-family: var(--f-mono); font-size: var(--s-sm); color: var(--ink); text-decoration: none; font-weight: 500; }
+.nav ul { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav ul a { color: var(--ink-soft); text-decoration: none; font-size: var(--s-sm); }
+.nav ul a:hover { color: var(--accent); }
+
+/* hero */
+.hero { padding-block: 4.5rem 3.5rem; display: grid; gap: 1.25rem; }
+.status {
+  display: inline-flex; align-items: center; gap: .5rem; width: fit-content;
+  font-family: var(--f-mono); font-size: var(--s-xs); color: var(--ink-soft);
+  background: var(--paper-alt); border: 1px solid var(--line); border-radius: 999px; padding: .25rem .75rem;
+}
+.status::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: #1f9d55; }
+h1 { font-family: var(--f-display); font-size: var(--s-xl); line-height: 1.2; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h1 .en { display: block; font-size: .45em; font-weight: 500; color: var(--ink-faint); letter-spacing: 0; margin-top: .4rem; }
+.lede { font-size: var(--s-lg); line-height: 1.6; color: var(--ink-soft); margin: 0; max-width: 34em; text-wrap: pretty; }
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .5rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: var(--s-sm); font-weight: 500; text-decoration: none;
+  padding: .6rem 1.1rem; border-radius: 6px; border: 1px solid var(--line); color: var(--ink);
+  transition: border-color .15s, background .15s;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.btn.primary:hover { filter: brightness(1.08); }
+
+/* sections */
+section { padding-block: 3rem; border-top: 1px solid var(--line); scroll-margin-top: 4rem; }
+.label {
+  font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 .5rem;
+}
+h2 { font-family: var(--f-display); font-size: var(--s-lg); margin: 0 0 1.5rem; line-height: 1.35; text-wrap: balance; }
+h3 { font-family: var(--f-display); font-size: var(--s-md); margin: 0; line-height: 1.4; }
+p { margin: 0; }
+.prose { display: grid; gap: 1rem; color: var(--ink-soft); max-width: 36em; }
+
+/* skills */
+.skills { display: grid; gap: 1.1rem; margin: 0; }
+.skills > div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: baseline; }
+.skills dt { font-size: var(--s-sm); color: var(--ink-faint); }
+.skills dd { margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.tag {
+  font-family: var(--f-mono); font-size: var(--s-xs); color: var(--ink);
+  background: var(--paper-alt); border: 1px solid var(--line); border-radius: 4px; padding: .1rem .5rem;
+}
+
+/* projects */
+.projects { display: grid; gap: 1.25rem; }
+.feature {
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--paper);
+}
+.feature .viz { background: var(--paper-alt); border-bottom: 1px solid var(--line); height: 9rem; display: block; width: 100%; }
+.feature .body { padding: 1.5rem; display: grid; gap: .9rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem; }
+.feature ul { margin: 0; padding-left: 1.2rem; color: var(--ink-soft); display: grid; gap: .35rem; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: .25rem 0; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.stats > div { background: var(--paper-alt); padding: .75rem .9rem; display: grid; gap: .15rem; }
+.stats dt { font-size: var(--s-xs); color: var(--ink-faint); line-height: 1.4; }
+.stats dd { margin: 0; font-family: var(--f-mono); font-size: var(--s-lg); font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.minor { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.minor article { display: grid; gap: .6rem; align-content: start; padding-top: 1rem; border-top: 2px solid var(--ink); }
+.minor p { color: var(--ink-soft); font-size: var(--s-sm); }
+.todo { font-family: var(--f-mono); font-size: var(--s-xs); color: var(--ink-faint); }
+
+/* timeline */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+.timeline li { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; }
+.when { font-family: var(--f-mono); font-size: var(--s-xs); color: var(--ink-faint); padding-top: .2rem; font-variant-numeric: tabular-nums; }
+.timeline p { color: var(--ink-soft); font-size: var(--s-sm); }
+.where { color: var(--ink-faint); font-weight: 400; }
+
+/* contact */
+.contact { display: grid; gap: .75rem; margin: 0; }
+.contact > div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: baseline; }
+.contact dt { font-size: var(--s-sm); color: var(--ink-faint); }
+.contact dd { margin: 0; font-family: var(--f-mono); font-size: var(--s-sm); word-break: break-all; }
+
+footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: var(--s-xs); font-family: var(--f-mono); }
+
+@media (max-width: 560px) {
+  .hero { padding-block: 3rem 2.5rem; }
+  .minor { grid-template-columns: 1fr; }
+  .skills > div, .timeline li, .contact > div { grid-template-columns: 1fr; gap: .25rem; }
+  .nav ul { gap: .9rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="主選單">
+  <div class="wrap">
+    <a class="mark" href="#top">~/david5688</a>
+    <ul>
+      <li><a href="#about">關於</a></li>
+      <li><a href="#projects">專案</a></li>
+      <li><a href="#experience">學歷</a></li>
+      <li><a href="#contact">聯絡</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <span class="status">正在尋找 軟體工程 實習／正職機會</span>
+    <h1>張又文<span class="en">南台科技大學 資訊工程系 碩士班 · 2027 年 8 月畢業</span></h1>
+    <p class="lede">專注在電腦視覺與自駕安全。從模擬資料蒐集、深度學習模型訓練，一路做到在嵌入式平台上即時執行。</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">看我的專案</a>
+      <a class="btn" href="mailto:da60817@gmail.com">寄信給我</a>
+      <a class="btn" href="https://github.com/David5688" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <section id="about" aria-labelledby="about-h">
+    <p class="label">About</p>
+    <h2 id="about-h">關於我</h2>
+    <div class="prose">
+      <p>目前就讀南台科技大學資訊工程系碩士班，預計 2027 年 8 月畢業。我對電腦視覺和駕駛輔助系統（ADAS）特別有興趣，也喜歡把課堂學到的資料結構和演算法，用在真的跑得起來的作品上。</p>
+      <p>做專案時，我習慣先做出能動的最小版本，再一步步改善效能和使用體驗。我正在找一個能跟有經驗的工程師一起寫程式、做出實際產品的團隊。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <p class="label">Skills</p>
+    <h2 id="skills-h">技能</h2>
+    <dl class="skills">
+      <div><dt>程式語言</dt><dd><span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">Shell</span></dd></div>
+      <div><dt>深度學習</dt><dd><span class="tag">PyTorch</span><span class="tag">torchvision</span><span class="tag">ONNX Runtime</span><span class="tag">ResNet</span><span class="tag">Faster R-CNN</span></dd></div>
+      <div><dt>電腦視覺</dt><dd><span class="tag">OpenCV</span><span class="tag">BEV 語意分割</span><span class="tag">深度點雲</span><span class="tag">多目標追蹤</span></dd></div>
+      <div><dt>平台與工具</dt><dd><span class="tag">CARLA</span><span class="tag">ROS 2</span><span class="tag">Jetson Orin Nano</span><span class="tag">Git</span></dd></div>
+    </dl>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-h">
+    <p class="label">Projects</p>
+    <h2 id="projects-h">專案</h2>
+    <div class="projects">
+      <article class="feature">
+        <div class="body">
+          <p class="label">競賽作品 · 2026</p>
+          <h3>舊車也有第三隻眼：雙鏡頭三維重建與盲區碰撞預警系統</h3>
+          <div class="meta"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">OpenCV</span><span class="tag">CARLA</span><span class="tag">ROS 2</span><span class="tag">Jetson</span></div>
+          <p>只在車前、車後各裝一顆深度相機，就讓沒有先進駕駛輔助的舊車知道周圍有誰、往哪走、多久會撞上，並即時發出綠／黃／紅三級警示。</p>
+          <dl class="stats">
+            <div><dt>mIoU（6 類）</dt><dd>0.540</dd></div>
+            <div><dt>車輛 recall（可見區）</dt><dd>0.816</dd></div>
+            <div><dt>車上即時速度</dt><dd>10.9 FPS</dd></div>
+            <div><dt>p95 延遲</dt><dd>128 ms</dd></div>
+          </dl>
+          <ul>
+            <li>用 CARLA 模擬器蒐集 5 個城市、11,429 幀訓練資料，在沒看過的測試城市（2,700 幀）上評估</li>
+            <li>訓練 BEV（鳥瞰）語意分割模型，ResNet-18 骨幹、1,847 萬參數，把前後影像轉成車輛周圍的鳥瞰地圖</li>
+            <li>發現 BEV 模型抓不到行人後，改用「影像偵測＋深度定位」，行人 recall 從 0.163 提升到 0.714（4.4 倍）</li>
+            <li>以碰撞時間（TTC）和最近接近點（CPA）判斷風險，門檻對齊量產前方碰撞警示系統；追蹤時把盲區標成「直接觀測／短時推估／未知」三種狀態</li>
+            <li>用前後深度還原 3D 街景點雲，並把推論程式部署到 Jetson Orin Nano，透過 ROS 2 在車上即時執行</li>
+          </ul>
+          <p><a href="https://github.com/David5688/dualcam-bev-hazard-warning" rel="noopener">GitHub 原始碼 →</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <p class="label">Education</p>
+    <h2 id="exp-h">學歷</h2>
+    <ol class="timeline">
+      <li>
+        <span class="when">2025 – 2027</span>
+        <div>
+          <h3>資訊工程系 碩士 <span class="where">· 南台科技大學</span></h3>
+          <p>預計 2027 年 8 月畢業</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2021 – 2025</span>
+        <div>
+          <h3>資訊工程系 學士 <span class="where">· 南台科技大學</span></h3>
+        </div>
+      </li>
+      <li>
+        <span class="when">2018 – 2021</span>
+        <div>
+          <h3>資訊科 <span class="where">· 台南市長榮中學</span></h3>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <p class="label">Contact</p>
+    <h2 id="contact-h">聯絡我</h2>
+    <dl class="contact">
+      <div><dt>Email</dt><dd>da60817@gmail.com <a href="mailto:da60817@gmail.com">寄信</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/David5688" rel="noopener">github.com/David5688</a></dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> 張又文</div>
+</footer>
+
+<script>
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+</script>
+</body>
+</html>
